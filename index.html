@@ -66,16 +66,19 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 .sort-sheet-title{font-size:16px;font-weight:800;color:#2a0f4a;padding:0 12px 2px}
 .sort-sheet-subtitle{font-size:12.5px;font-weight:600;color:#a89bc4;padding:0 12px 14px}
 .sort-options{display:flex;flex-direction:column;gap:6px;padding:0 8px}
+.settings-sheet .sort-options{padding:0}
 .sort-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1.5px solid #f1ecfa;background:#fbfaff;text-align:left;cursor:pointer;padding:13px 14px;border-radius:14px;transition:.15s;font-family:inherit}
 .sort-option:active{transform:scale(.98)}
 .sort-option:hover{background:#f7f3fe}
-.sort-option-label{font-size:15px;font-weight:600;color:#33223f}
+.sort-option-label{font-size:15px;font-weight:600;color:#33223f;display:block}
+.branch-sub{display:block;font-size:12px;font-weight:600;color:#8a7aa0;margin-top:2px}
 .sort-option-radio{width:20px;height:20px;border-radius:50%;border:2px solid #d9cdf0;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.2s}
 .sort-option-radio::after{content:'';width:10px;height:10px;border-radius:50%;background:#7c3aed;transform:scale(0);transition:transform .18s}
 .sort-option.selected{background:linear-gradient(135deg,#f3ecfd,#ece0fb);border-color:#d9c7f7}
 .sort-option.selected .sort-option-label{color:#5b21b6;font-weight:700}
 .sort-option.selected .sort-option-radio{border-color:#7c3aed}
 .sort-option.selected .sort-option-radio::after{transform:scale(1)}
+.sort-option.busy{opacity:.55;pointer-events:none}
 .section{margin:10px 16px 0;background:#fff;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.04);overflow:hidden}
 .section-header{padding:10px 14px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f6;cursor:pointer}
 .section-header-left{display:flex;align-items:center;gap:8px}
@@ -106,7 +109,6 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 .card-nama{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.32;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-kol{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;text-align:center;white-space:nowrap;flex-shrink:0;min-width:24px;background:#eef2f8;color:#1a3a5a}
 .card-saldo{font-weight:800;font-size:14px;color:#0b2a4a;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;flex-shrink:0;margin-left:auto}
-/* Warna mengikuti KOL */
 .card-nama.kol-2,.card-jtp.kol-2,.card-saldo.kol-2,.card-basil-value.kol-2,.card-nama.default,.card-basil-value.default{color:#0b1a2e}
 .card-nama.kol-3,.card-jtp.kol-3,.card-saldo.kol-3,.card-basil-value.kol-3{color:#2563eb}
 .card-nama.kol-4,.card-jtp.kol-4,.card-saldo.kol-4,.card-basil-value.kol-4{color:#b91c1c}
@@ -131,18 +133,8 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 .source-label{font-size:11px;color:#7c3aed;margin-left:6px}
 .settings-title{font-size:17px;font-weight:800;color:#2a0f4a;margin-bottom:4px}
 .settings-subtitle{font-size:12.5px;font-weight:500;color:#8a7aa0;margin-bottom:16px;line-height:1.5}
-.settings-current{background:#f7f3fe;border:1px solid #ece0fb;border-radius:12px;padding:10px 12px;margin-bottom:14px}
-.settings-current-label{font-size:11px;font-weight:700;color:#a89bc4;text-transform:uppercase;letter-spacing:.4px}
-.settings-current-value{font-size:13px;color:#4a1a6b;word-break:break-all;margin-top:3px;font-weight:600}
-.settings-input-label{font-size:13px;font-weight:700;color:#33223f;margin-bottom:6px;display:block}
-.settings-input{width:100%;border:1.5px solid #ece3fb;border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;color:#0b1a2e;outline:none;margin-bottom:6px}
-.settings-input:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
-.settings-hint{font-size:11.5px;color:#9aaab8;margin-bottom:16px;line-height:1.5}
-.settings-actions{display:flex;gap:10px}
-.btn-settings-save{flex:1;background:linear-gradient(135deg,#6d28d9,#8b5cf6);color:#fff;border:none;border-radius:12px;padding:13px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
-.btn-settings-save:active{transform:scale(.98)}
-.btn-settings-save:disabled{opacity:.6;cursor:default}
-.btn-settings-cancel{background:#f1f3f8;color:#4a5a6a;border:none;border-radius:12px;padding:13px 18px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
+.settings-actions{display:flex;gap:10px;margin-top:16px}
+.btn-settings-cancel{flex:1;background:#f1f3f8;color:#4a5a6a;border:none;border-radius:12px;padding:13px 18px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
 .settings-feedback{font-size:13px;font-weight:600;margin-top:12px;padding:10px 12px;border-radius:10px;display:none}
 .settings-feedback.show{display:block}
 .settings-feedback.loading{background:#fef3c7;color:#92400e}
@@ -163,7 +155,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 <body>
 
 <header class="app-header">
-    <button class="btn-settings" id="btnSettings" aria-label="Pengaturan sumber data" title="Pengaturan sumber data">&#9881;</button>
+    <button class="btn-settings" id="btnSettings" aria-label="Pilih cabang" title="Pilih cabang">&#9881;</button>
     <div class="header-content">
         <h1>KOL 2 3 4</h1>
         <div class="subtitle"><span class="line"></span>Sampai Akhir Bulan Ini<span class="line"></span></div>
@@ -172,9 +164,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 
 <div class="tab-wrapper">
     <div class="tabs" id="tabContainer">
-        <button class="tab-btn active" data-sheet="wahyu">WAHYU <span class="badge" id="badge-wahyu">-</span></button>
-        <button class="tab-btn" data-sheet="edi">EDI <span class="badge" id="badge-edi">-</span></button>
-        <button class="tab-btn" data-sheet="sobirin">SOBIRIN <span class="badge" id="badge-sobirin">-</span></button>
+        <button class="tab-btn active" disabled>Memuat...</button>
     </div>
 </div>
 
@@ -227,20 +217,13 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 <div class="settings-overlay" id="settingsOverlay">
     <div class="settings-sheet">
         <div class="settings-sheet-handle"></div>
-        <div class="settings-title">Sumber Data RANDUBLATUNG</div>
-        <div class="settings-subtitle">Ganti tiap bulan kalau ada spreadsheet RANDUBLATUNG baru. Cukup paste link di sini dan tekan Simpan &mdash; semua HP yang pakai app ini otomatis ikut update, tanpa perlu install ulang.</div>
-        <div class="settings-current">
-            <div class="settings-current-label">Link aktif sekarang</div>
-            <div class="settings-current-value" id="currentSourceLink">Memuat...</div>
-        </div>
-        <label class="settings-input-label" for="sourceLinkInput">Link spreadsheet baru</label>
-        <input type="text" class="settings-input" id="sourceLinkInput" placeholder="https://docs.google.com/spreadsheets/d/.../edit?gid=...">
-        <div class="settings-hint">Paste link tab RANDUBLATUNG langsung dari address bar Google Sheets (harus sudah di-share ke akun pemilik script Apps Script ini).</div>
+        <div class="settings-title">Pilih Cabang</div>
+        <div class="settings-subtitle">Klik salah satu cabang &mdash; langsung tersimpan otomatis dan semua HP ikut berganti. Menu AO di atas menyesuaikan cabang yang dipilih.</div>
+        <div class="sort-options" id="branchOptions"></div>
+        <div class="settings-feedback" id="settingsFeedback"></div>
         <div class="settings-actions">
             <button type="button" class="btn-settings-cancel" id="btnSettingsCancel">Tutup</button>
-            <button type="button" class="btn-settings-save" id="btnSettingsSave">Simpan &amp; Sinkronkan</button>
         </div>
-        <div class="settings-feedback" id="settingsFeedback"></div>
     </div>
 </div>
 
@@ -249,11 +232,16 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3TDVyZtJUlRV8ID9cPA6Qv2z6IGFs4e83pDjKOXOe-yqSzQTTZSPpj5l5_OJ9bJU/exec';
     const API_KEY = 'AIzaSyCrgBABnZxN98V09YhOgPXKproF0uhkNDo';
 
-    const SHEETS = [
-        { label: 'WAHYU', key: 'wahyu', sheetName: 'WAHYU' },
-        { label: 'EDI', key: 'edi', sheetName: 'EDI' },
-        { label: 'SOBIRIN', key: 'sobirin', sheetName: 'SOBIRIN' }
-    ];
+    // Cadangan kalau daftar cabang gagal diambil dari server
+    const FALLBACK_BRANCHES = {
+        active: 'RANDU',
+        branches: [{ key: 'RANDU', aos: ['WAHYU', 'EDI', 'DARYANTO'] }]
+    };
+
+    let SHEETS = [];
+    let branches = [];
+    let activeBranch = '';
+    let isSwitching = false;
 
     const statusDot = document.getElementById('statusDot');
     const statusLabel = document.getElementById('statusLabel');
@@ -263,7 +251,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     const listContainer = document.getElementById('listContainer');
     const lastUpdateEl = document.getElementById('lastUpdate');
     const debugInfo = document.getElementById('debugInfo');
-    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContainer = document.getElementById('tabContainer');
     const refreshBtnSmall = document.getElementById('refreshBtnSmall');
     const searchInput = document.getElementById('searchInput');
     const clearSearch = document.getElementById('clearSearch');
@@ -274,24 +262,20 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     const btnSettings = document.getElementById('btnSettings');
     const settingsOverlay = document.getElementById('settingsOverlay');
     const btnSettingsCancel = document.getElementById('btnSettingsCancel');
-    const btnSettingsSave = document.getElementById('btnSettingsSave');
-    const sourceLinkInput = document.getElementById('sourceLinkInput');
-    const currentSourceLink = document.getElementById('currentSourceLink');
+    const branchOptions = document.getElementById('branchOptions');
     const settingsFeedback = document.getElementById('settingsFeedback');
 
     let isFetching = false;
-    let currentSheetKey = 'wahyu';
+    let currentSheetKey = '';
     let allItems = [];
-    const clientCache = {};
+    let clientCache = {};
     const CLIENT_CACHE_TTL = 25000;
     let searchText = '';
     let currentSource = '';
     let currentSort = 'saldo_desc';
-    let sectionCollapsed = {
-        wahyu: { belum: false, sudah: false },
-        edi: { belum: false, sudah: false },
-        sobirin: { belum: false, sudah: false }
-    };
+    let sectionCollapsed = {};
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
 
     // ===== PREFERENSI URUTAN (disimpan di backend) =====
     async function getSavedSort() {
@@ -325,23 +309,24 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         }
     }
 
-    // ===== SUMBER DATA RANDUBLATUNG =====
-    async function getSourceLink() {
+    // ===== CABANG (RANDU / WIRO / PWD) =====
+    async function getBranches() {
         try {
-            const url = `${APPS_SCRIPT_URL}?key=${encodeURIComponent(API_KEY)}&getSourceLink=1`;
+            const url = `${APPS_SCRIPT_URL}?key=${encodeURIComponent(API_KEY)}&getBranches=1`;
             const response = await fetch(url, { cache: 'no-store' });
             const rawText = await response.text();
             if (!response.ok) throw new Error(`HTTP ${response.status}: ${rawText.slice(0,200)}`);
             const json = JSON.parse(rawText);
             if (json.error) throw new Error(json.error);
+            if (!Array.isArray(json.branches) || json.branches.length === 0) throw new Error('Daftar cabang kosong');
             return json;
         } catch (e) {
-            console.error('Gagal ambil link sumber data:', e);
-            return null;
+            console.error('Gagal ambil daftar cabang, pakai cadangan:', e);
+            return FALLBACK_BRANCHES;
         }
     }
-    async function saveSourceLink(link) {
-        const payload = { key: API_KEY, _method: 'setsourcelink', link: link };
+    async function saveBranch(key) {
+        const payload = { key: API_KEY, _method: 'setbranch', branch: key };
         const response = await fetch(APPS_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -354,6 +339,25 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         if (!response.ok || result.error) throw new Error(result.error || `HTTP ${response.status}`);
         return result;
     }
+
+    function buildTabs() {
+        const b = branches.find(x => x.key === activeBranch) || branches[0];
+        SHEETS = b.aos.map(n => ({ label: n, key: n.toLowerCase(), sheetName: n }));
+        tabContainer.innerHTML = SHEETS.map((s, i) =>
+            `<button class="tab-btn ${i === 0 ? 'active' : ''}" data-sheet="${escapeHTML(s.key)}">${escapeHTML(s.label)} <span class="badge" id="badge-${escapeHTML(s.key)}">-</span></button>`
+        ).join('');
+        currentSheetKey = SHEETS[0].key;
+    }
+
+    function renderBranchOptions() {
+        branchOptions.innerHTML = branches.map(b =>
+            `<button type="button" class="sort-option ${b.key === activeBranch ? 'selected' : ''}" data-branch="${escapeHTML(b.key)}">
+                <span><span class="sort-option-label">${escapeHTML(b.key)}</span><span class="branch-sub">${escapeHTML(b.aos.join(' • '))}</span></span>
+                <span class="sort-option-radio"></span>
+            </button>`
+        ).join('');
+    }
+
     function setSettingsFeedback(type, message) {
         settingsFeedback.className = 'settings-feedback show ' + type;
         settingsFeedback.textContent = message;
@@ -362,13 +366,10 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         settingsFeedback.className = 'settings-feedback';
         settingsFeedback.textContent = '';
     }
-    async function openSettingsSheet() {
-        settingsOverlay.classList.add('open');
-        sourceLinkInput.value = '';
+    function openSettingsSheet() {
         clearSettingsFeedback();
-        currentSourceLink.textContent = 'Memuat...';
-        const info = await getSourceLink();
-        currentSourceLink.textContent = info ? info.url + (info.is_default ? ' (default)' : '') : 'Gagal memuat link saat ini';
+        renderBranchOptions();
+        settingsOverlay.classList.add('open');
     }
     function closeSettingsSheet() { settingsOverlay.classList.remove('open'); }
 
@@ -376,29 +377,44 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     btnSettingsCancel.addEventListener('click', closeSettingsSheet);
     settingsOverlay.addEventListener('click', function(e) { if (e.target === settingsOverlay) closeSettingsSheet(); });
 
-    btnSettingsSave.addEventListener('click', async function() {
-        const link = sourceLinkInput.value.trim();
-        if (!link) { setSettingsFeedback('error', 'Paste link spreadsheet dulu ya.'); return; }
-        btnSettingsSave.disabled = true;
-        setSettingsFeedback('loading', 'Menyimpan & menyinkronkan data...');
+    // Klik cabang = langsung simpan + sinkron otomatis
+    branchOptions.addEventListener('click', async function(e) {
+        const btn = e.target.closest('.sort-option');
+        if (!btn || isSwitching) return;
+        const key = btn.dataset.branch;
+        if (!key || key === activeBranch) { closeSettingsSheet(); return; }
+
+        isSwitching = true;
+        branchOptions.querySelectorAll('.sort-option').forEach(o => o.classList.add('busy'));
+        setSettingsFeedback('loading', `Menyimpan cabang ${key} & menyinkronkan data...`);
         try {
-            const result = await saveSourceLink(link);
-            if (result.status === 'source_link_saved_and_synced') {
-                const perSheetText = Object.keys(result.matched_per_sheet || {}).map(k => `${k}: ${result.matched_per_sheet[k]}`).join(', ');
-                setSettingsFeedback('success', `Tersimpan & disinkronkan (${perSheetText}).`);
-                currentSourceLink.textContent = result.url;
-                sourceLinkInput.value = '';
-                fetchAndRender(currentSheetKey, true);
-            } else if (result.status === 'source_link_saved_sync_failed') {
-                setSettingsFeedback('error', `Link tersimpan tapi sinkronisasi gagal: ${result.error}`);
-                currentSourceLink.textContent = result.url;
+            const result = await saveBranch(key);
+            if (result.status === 'branch_saved_sync_failed') {
+                setSettingsFeedback('error', `Cabang tersimpan, tapi sinkronisasi gagal: ${result.error}`);
             } else {
-                setSettingsFeedback('success', 'Tersimpan.');
+                const perSheetText = Object.keys(result.matched_per_sheet || {}).map(k => `${k}: ${result.matched_per_sheet[k]}`).join(', ');
+                const hilang = result.tabs_missing || [];
+                if (hilang.length) setSettingsFeedback('error', `Cabang ${key} tersimpan, tapi tab ini tidak ditemukan: ${hilang.join(', ')}`);
+                else setSettingsFeedback('success', `Cabang ${key} tersimpan & disinkronkan (${perSheetText}).`);
             }
-        } catch (e) {
-            setSettingsFeedback('error', 'Gagal: ' + (e && e.message ? e.message : String(e)));
+
+            // Ganti tampilan ke cabang baru
+            activeBranch = key;
+            clientCache = {};
+            allItems = [];
+            searchInput.value = '';
+            searchText = '';
+            clearSearch.classList.remove('show');
+            buildTabs();
+            renderBranchOptions();
+            for (let i = 0; i < 25 && isFetching; i++) await sleep(200);
+            fetchAndRender(currentSheetKey, true);
+            if (result.status !== 'branch_saved_sync_failed' && !(result.tabs_missing || []).length) setTimeout(closeSettingsSheet, 1100);
+        } catch (err) {
+            setSettingsFeedback('error', 'Gagal: ' + (err && err.message ? err.message : String(err)));
         } finally {
-            btnSettingsSave.disabled = false;
+            isSwitching = false;
+            branchOptions.querySelectorAll('.sort-option').forEach(o => o.classList.remove('busy'));
         }
     });
 
@@ -701,12 +717,12 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         const badge = document.getElementById(`badge-${sheetKey}`);
         if (badge) badge.textContent = total;
         setStatus('success', `${total} nasabah`, `• ${total - paidCount} belum bayar • ${paidCount} sudah bayar`);
-        sourceLabel.textContent = '● Connected Server';
+        sourceLabel.textContent = activeBranch ? `● Cabang ${activeBranch}` : '● Connected Server';
         sourceLabel.className = 'source-label';
     }
 
     async function fetchAndRender(sheetKey, forceRefresh) {
-        if (isFetching) return;
+        if (isFetching || !sheetKey) return;
         const cached = clientCache[sheetKey];
         if (!forceRefresh && cached && (Date.now() - cached.ts) < CLIENT_CACHE_TTL) {
             allItems = cached.data;
@@ -723,8 +739,10 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         syncStatus.className = 'sync-status';
         sourceLabel.textContent = '';
         debugInfo.classList.remove('show');
+        const branchAtStart = activeBranch;
         try {
             const data = await fetchData(sheetKey);
+            if (branchAtStart !== activeBranch || sheetKey !== currentSheetKey) return; // cabang/tab sudah berganti, abaikan hasil lama
             currentSource = data.length > 0 && data[0]._source ? data[0]._source : 'unknown';
             allItems = data;
             clientCache[sheetKey] = { data: allItems, source: currentSource, ts: Date.now() };
@@ -739,7 +757,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
                     <div style="font-weight:600;color:#4a5a6a;">Gagal mengambil data</div>
                     <small style="color:#8a9aaa;">${escapeHTML(error.message)}</small>
                     <small style="color:#8a9aaa;display:block;margin-top:6px;">
-                        Pastikan:<br>1. Koneksi internet aktif.<br>2. Spreadsheet dipublikasikan (File &rarr; Bagikan &rarr; Publikasikan ke web).<br>3. Coba refresh.
+                        Pastikan:<br>1. Koneksi internet aktif.<br>2. Cabang di pengaturan sudah benar.<br>3. Coba refresh.
                     </small>
                     <button onclick="location.reload()" style="margin-top:12px;padding:8px 20px;background:#7c3aed;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">&#10227; Coba Lagi</button>
                 </div>`;
@@ -801,17 +819,17 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         }
     }
 
-    // ===== TAB =====
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            tabBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            currentSheetKey = this.dataset.sheet;
-            searchInput.value = '';
-            searchText = '';
-            clearSearch.classList.remove('show');
-            fetchAndRender(currentSheetKey);
-        });
+    // ===== TAB (dinamis, ikut cabang aktif) =====
+    tabContainer.addEventListener('click', function(e) {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn || !btn.dataset.sheet) return;
+        tabContainer.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSheetKey = btn.dataset.sheet;
+        searchInput.value = '';
+        searchText = '';
+        clearSearch.classList.remove('show');
+        fetchAndRender(currentSheetKey);
     });
     refreshBtnSmall.addEventListener('click', function() {
         if (!isFetching) fetchAndRender(currentSheetKey, true);
@@ -821,9 +839,13 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     (async function init() {
         currentSort = await getSavedSort();
         syncSortUI();
-        fetchAndRender('wahyu');
+        const info = await getBranches();
+        branches = info.branches;
+        activeBranch = branches.some(b => b.key === info.active) ? info.active : branches[0].key;
+        buildTabs();
+        fetchAndRender(currentSheetKey);
     })();
-    setInterval(() => { if (!isFetching) fetchAndRender(currentSheetKey); }, 180000);
+    setInterval(() => { if (!isFetching && !isSwitching) fetchAndRender(currentSheetKey); }, 180000);
 })();
 </script>
 </body>
