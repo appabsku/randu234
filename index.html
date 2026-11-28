@@ -235,8 +235,13 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     // Cadangan kalau daftar cabang gagal diambil dari server
     const FALLBACK_BRANCHES = {
         active: 'RANDU',
-        branches: [{ key: 'RANDU', aos: ['WAHYU', 'EDI', 'DARYANTO'] }]
+        branches: [
+            { key: 'RANDU', aos: ['WAHYU', 'EDI', 'DARYANTO'] },
+            { key: 'WIRO',  aos: ['GUFRON', 'HUSEN', 'FAJAR'] },
+            { key: 'PWD',   aos: ['LUKMAN', 'WEKA', 'SAHURI'] }
+        ]
     };
+    let usingFallback = false;
 
     let SHEETS = [];
     let branches = [];
@@ -322,6 +327,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
             return json;
         } catch (e) {
             console.error('Gagal ambil daftar cabang, pakai cadangan:', e);
+            usingFallback = true;
             return FALLBACK_BRANCHES;
         }
     }
@@ -369,6 +375,9 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     function openSettingsSheet() {
         clearSettingsFeedback();
         renderBranchOptions();
+        if (usingFallback) {
+            setSettingsFeedback('error', 'Server belum memakai Code.gs terbaru, jadi pilihan cabang belum bisa tersimpan. Di Apps Script: Deploy > Manage deployments > New version, lalu muat ulang halaman ini.');
+        }
         settingsOverlay.classList.add('open');
     }
     function closeSettingsSheet() { settingsOverlay.classList.remove('open'); }
