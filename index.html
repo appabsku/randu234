@@ -150,6 +150,26 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 .card-row-basil{font-size:11.5px}.card-basil-value{font-size:13px}.btn-check{width:23px;height:23px;font-size:12px}
 .card-detail{font-size:11px}.detail-label{min-width:60px}
 }
+/* ===== SAMA DENGAN VERSI HP ===== */
+.icon-badge{width:24px;height:24px;font-size:12px}
+.section-list{padding:6px 10px 10px;gap:4px}
+.card-item{padding:10px 12px}
+.card-row-top,.card-row-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto 1fr;align-items:center;gap:8px;overflow:hidden}
+.card-right-top{display:flex;align-items:center;gap:8px;justify-self:end;flex-shrink:0;position:relative;z-index:1}
+.card-nama{flex:none;display:block;max-width:100%;justify-self:start;font-size:14px;line-height:normal;position:relative;z-index:0}
+.card-kol{justify-self:center;font-size:12px;padding:3px 8px;min-width:20px;position:relative;z-index:1}
+.card-jtp{font-size:12.5px;padding:3px 7px;border-radius:7px}
+.card-nomor{justify-self:start;font-size:12px}
+.card-saldo{justify-self:end;margin-left:0;font-size:14px}
+.card-bagihasil{font-size:12px;font-weight:700;color:#0b6e4f;background:#e7f8f0;padding:3px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums;justify-self:center}
+.card-bagihasil.empty{background:transparent;color:#c3cad3;padding:3px 0}
+.card-item.done .card-bagihasil{opacity:.6}
+@media (max-width:380px){
+.card-main{gap:5px}
+.card-nama{font-size:13px}.card-kol{font-size:11.5px;padding:3px 7px;min-width:18px}.card-saldo{font-size:13px}
+.card-jtp{font-size:12px;padding:3px 6px}.card-nomor{font-size:11.5px}.card-bagihasil{font-size:11.5px;padding:2px 6px}
+.btn-check{width:23px;height:23px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -181,12 +201,12 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 
 <div class="toolbar-card">
     <div class="search-row">
-        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <span class="icon-badge">🔍</span>
         <input type="text" id="searchInput" placeholder="Cari nama nasabah..." autocomplete="off">
         <button class="clear-btn" id="clearSearch">&#10005;</button>
     </div>
     <div class="sort-row">
-        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg></span>
+        <span class="icon-badge">↕️</span>
         <span class="sort-label">Urutkan<span class="sort-scope">Khusus KOL 2</span></span>
         <button type="button" class="sort-trigger" id="sortTrigger">
             <span class="sort-trigger-text" id="sortTriggerText">Saldo (Besar &rarr; Kecil)</span>
@@ -452,18 +472,20 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         return key !== undefined ? item[key] : '';
     }
 
-    // ===== FORMAT TANGGAL =====
+    // ===== FORMAT TANGGAL (utamakan DD/MM/YYYY, sama dengan versi HP) =====
+    function parseTanggalRobust(dateStr) {
+        const str = String(dateStr).trim();
+        const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+        if (m) {
+            const d = new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+            if (!isNaN(d.getTime())) return d;
+        }
+        return new Date(str);
+    }
     function formatTanggalIndonesia(dateStr) {
         if (!dateStr || dateStr === '-' || String(dateStr).trim() === '') return '-';
-        let d = new Date(dateStr);
-        if (isNaN(d.getTime())) {
-            let parts = String(dateStr).split(/[-/]/);
-            if (parts.length === 3) {
-                let day = parseInt(parts[0]), month = parseInt(parts[1]) - 1, year = parseInt(parts[2]);
-                if (!isNaN(day) && !isNaN(month) && !isNaN(year)) d = new Date(year, month, day);
-            }
-            if (isNaN(d.getTime())) return dateStr;
-        }
+        const d = parseTanggalRobust(dateStr);
+        if (isNaN(d.getTime())) return dateStr;
         const day = String(d.getDate()).padStart(2, '0');
         const month = String(d.getMonth() + 1).padStart(2, '0');
         return `${day}/${month}/${d.getFullYear()}`;
@@ -472,14 +494,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
 
     function parseJtpTimestamp(dateStr) {
         if (!dateStr || dateStr === '-' || String(dateStr).trim() === '') return Infinity;
-        let d = new Date(dateStr);
-        if (isNaN(d.getTime())) {
-            let parts = String(dateStr).split(/[-/]/);
-            if (parts.length === 3) {
-                let day = parseInt(parts[0]), month = parseInt(parts[1]) - 1, year = parseInt(parts[2]);
-                if (!isNaN(day) && !isNaN(month) && !isNaN(year)) d = new Date(year, month, day);
-            }
-        }
+        const d = parseTanggalRobust(dateStr);
         return isNaN(d.getTime()) ? Infinity : d.getTime();
     }
 
@@ -535,7 +550,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         if (!sheet) return false;
         const payload = { key: API_KEY, sheet: sheet.sheetName, _method: 'update', _row: row, sudahbayar: checked };
         try {
-            syncStatus.textContent = 'menyimpan...';
+            syncStatus.textContent = '⏳ menyimpan...';
             syncStatus.className = 'sync-status syncing';
             const response = await fetch(APPS_SCRIPT_URL, {
                 method: 'POST',
@@ -544,13 +559,13 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
             });
             const result = await response.json();
             if (!response.ok || result.error) throw new Error(result.error || `HTTP ${response.status}`);
-            syncStatus.textContent = 'tersimpan';
+            syncStatus.textContent = '✅ tersimpan';
             syncStatus.className = 'sync-status success';
             setTimeout(() => { syncStatus.textContent = ''; syncStatus.className = 'sync-status'; }, 2000);
             return true;
         } catch (e) {
             console.error('Gagal sinkron ke Apps Script:', e);
-            syncStatus.textContent = 'gagal simpan';
+            syncStatus.textContent = '⚠️ gagal simpan';
             syncStatus.className = 'sync-status error';
             setTimeout(() => { syncStatus.textContent = ''; syncStatus.className = 'sync-status'; }, 3000);
             return false;
@@ -586,7 +601,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     // ===== RENDER =====
     function renderSections(sheetKey) {
         if (!allItems || allItems.length === 0) {
-            listContainer.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#9aaab8;"><div style="font-weight:600;color:#4a5a6a;">Tidak ada data</div></div>`;
+            listContainer.innerHTML = `<div style="text-align:center;padding:40px 20px;color:#9aaab8;"><span style="font-size:48px;display:block;margin-bottom:12px;">📂</span><div style="font-weight:600;color:#4a5a6a;">Tidak ada data</div></div>`;
             return;
         }
         const filtered = allItems.filter(item => !searchText || item.nama.toLowerCase().includes(searchText));
@@ -602,17 +617,17 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         html += `<div class="section"><div class="section-header belum">
                     <div class="section-header-left">
                         <button class="section-toggle ${belumCollapsed}" data-section="belum">${chevronSvg}</button>
-                        <span><i class="dot dot-red"></i>BELUM BAYAR</span>
+                        <span>🔴 BELUM BAYAR</span>
                     </div>
                     <span class="count">${unpaid.length}</span>
                   </div><div class="section-list ${belumCollapsed}">`;
-        if (unpaid.length === 0) html += `<div class="empty-msg">${searchText ? 'Tidak ditemukan' : 'Semua sudah bayar'}</div>`;
+        if (unpaid.length === 0) html += `<div class="empty-msg">${searchText ? 'Tidak ditemukan' : '✅ Semua sudah bayar'}</div>`;
         else unpaid.forEach(item => { html += renderCardItem(item, sheetKey); });
         html += `</div></div>`;
         html += `<div class="section"><div class="section-header sudah">
                     <div class="section-header-left">
                         <button class="section-toggle ${sudahCollapsed}" data-section="sudah">${chevronSvg}</button>
-                        <span><i class="dot dot-green"></i>SUDAH BAYAR</span>
+                        <span>✅ SUDAH BAYAR</span>
                     </div>
                     <span class="count">${paid.length}</span>
                   </div><div class="section-list ${sudahCollapsed}">`;
@@ -686,23 +701,24 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         const alamat = escapeHTML(item.alamat || '-');
         const basil = escapeHTML(item.basilDisplay || '-');
 
+        const basilChip = (item.basilDisplay && item.basilDisplay !== '-')
+            ? `<span class="card-bagihasil">${basil}</span>`
+            : `<span class="card-bagihasil empty">-</span>`;
+
         return `<div class="card-item ${doneClass}">
             <div class="card-main">
                 <div class="card-row-top">
                     <span class="card-nama ${kolClass}" title="${escapeHTML(item.nama)} — Klik untuk detail">${escapeHTML(item.nama)}</span>
-                    <span class="card-jtp ${kolClass}">${jtpFormatted}</span>
-                    <button class="btn-check ${btnClass}" data-row="${item.row}" data-sheet="${sheetKey}">${btnIcon}</button>
+                    <span class="card-kol ${kolClass}">KOL ${escapeHTML(item.kol)}</span>
+                    <div class="card-right-top">
+                        <span class="card-jtp ${kolClass}">${jtpFormatted}</span>
+                        <button class="btn-check ${btnClass}" data-row="${item.row}" data-sheet="${sheetKey}">${btnIcon}</button>
+                    </div>
                 </div>
                 <div class="card-row-bottom">
-                    <div class="card-meta">
-                        <span class="card-nomor">${nomor}</span>
-                        <span class="card-kol ${kolClass}">KOL ${escapeHTML(item.kol)}</span>
-                    </div>
+                    <span class="card-nomor">${nomor}</span>
+                    ${basilChip}
                     <span class="card-saldo ${kolClass}">${escapeHTML(item.saldoDisplay)}</span>
-                </div>
-                <div class="card-row-basil">
-                    <span>Basil</span>
-                    <span class="card-basil-value ${kolClass}">${basil}</span>
                 </div>
             </div>
             <div class="card-detail">
