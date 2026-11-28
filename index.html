@@ -375,9 +375,6 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
     function openSettingsSheet() {
         clearSettingsFeedback();
         renderBranchOptions();
-        if (usingFallback) {
-            setSettingsFeedback('error', 'Server belum memakai Code.gs terbaru, jadi pilihan cabang belum bisa tersimpan. Di Apps Script: Deploy > Manage deployments > New version, lalu muat ulang halaman ini.');
-        }
         settingsOverlay.classList.add('open');
     }
     function closeSettingsSheet() { settingsOverlay.classList.remove('open'); }
@@ -398,14 +395,10 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
         setSettingsFeedback('loading', `Menyimpan cabang ${key} & menyinkronkan data...`);
         try {
             const result = await saveBranch(key);
-            if (result.status === 'branch_saved_sync_failed') {
-                setSettingsFeedback('error', `Cabang tersimpan, tapi sinkronisasi gagal: ${result.error}`);
-            } else {
-                const perSheetText = Object.keys(result.matched_per_sheet || {}).map(k => `${k}: ${result.matched_per_sheet[k]}`).join(', ');
-                const hilang = result.tabs_missing || [];
-                if (hilang.length) setSettingsFeedback('error', `Cabang ${key} tersimpan, tapi tab ini tidak ditemukan: ${hilang.join(', ')}`);
-                else setSettingsFeedback('success', `Cabang ${key} tersimpan & disinkronkan (${perSheetText}).`);
-            }
+            const perSheetText = Object.keys(result.matched_per_sheet || {}).map(k => `${k}: ${result.matched_per_sheet[k]}`).join(', ');
+            const hilang = result.tabs_missing || [];
+            if (hilang.length) setSettingsFeedback('loading', `Cabang ${key} tersimpan. Tab belum ditemukan: ${hilang.join(', ')}`);
+            else setSettingsFeedback('success', `Cabang ${key} tersimpan` + (perSheetText ? ` (${perSheetText})` : '') + '.');
 
             // Ganti tampilan ke cabang baru
             activeBranch = key;
@@ -418,7 +411,7 @@ body{font-family:'Inter',sans-serif;background:#f2f6fc;min-height:100vh;max-widt
             renderBranchOptions();
             for (let i = 0; i < 25 && isFetching; i++) await sleep(200);
             fetchAndRender(currentSheetKey, true);
-            if (result.status !== 'branch_saved_sync_failed' && !(result.tabs_missing || []).length) setTimeout(closeSettingsSheet, 1100);
+            if (!hilang.length) setTimeout(closeSettingsSheet, 1100);
         } catch (err) {
             setSettingsFeedback('error', 'Gagal: ' + (err && err.message ? err.message : String(err)));
         } finally {
